@@ -1,110 +1,72 @@
-# nix-config
-
-Computador cabuloso que eu comprei por 200 reais na olx
-
-[imagem]
-
-Configuração NixOS + home-manager para desktop e servidor, com módulos
-reutilizáveis (zsh, neovim, git, tmux).
-
-## Estrutura
-
 ```
-.
-├── flake.nix
-├── hosts/
-│   ├── desktop/configuration.nix
-│   └── server/configuration.nix
-├── home/
-│   ├── common.nix       # importado nos dois hosts
-│   ├── desktop.nix       # extras só do desktop
-│   ├── server.nix         # extras só do server (tmux)
-│   └── modules/
-│       ├── zsh.nix
-│       ├── neovim.nix
-│       ├── git.nix
-│       └── tmux.nix
-└── dotfiles/
-    └── nvim/              # sua config de neovim (init.lua, lua/, etc)
+        ▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖
+        ▐██████████████████████████████████████████████████████████████▌
+        ▐███▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜███▌
+        ▐███   ▟█▙   ▟█▙                                     ▟█▙   ███▌
+        ▐███  ▟███▙ ▟███▙   ▗█▖                       ▗█▖   ▟███▙  ███▌
+        ▐███  ▜███▛ ▜███▛  ▟███▙   gipsydanger       ▟███▙  ▜███▛  ███▌
+        ▐███   ▜█▛   ▜█▛  ▟█████▙  @shatterdome     ▟█████▙  ▜█▛   ███▌
+        ▐███              ▜█████▛                     ▜█████▛        ███▌
+        ▐██████████████████████████████████████████████████████████████▌
+        ▝▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▘
+
+                gipsydanger@shatterdome
+                ────────────────────────────────────────────────────────
+  OS            NixOS 26.05 (Yarara) x86_64          Host          shatterdome
+  Kernel        Linux 6.18.44                        Shell         zsh 5.3
+  Bootloader    systemd-boot (EFI)                   Terminal      hermes (tui)
+  CPU           Intel Pentium G620 (2) @ 2.60 GHz    GPU           Intel HD 2000 (Sandy Bridge)
+  Memory        7.64 GiB (2.6 GiB em uso)            Swap          8.80 GiB
+  Disk (/dev/sda2) 136 GiB ext4 · 44 GiB usados     Disk (/dev/sdb) 465 GiB NTFS (untouched)
+  Packages      1766 system · 938 user               Locale        pt_BR.UTF-8
+  IP (enp3s0)   192.168.15.50/24                    TZ            America/Fortaleza
+  LAN DNS       192.168.15.50 (dnsmasq)             WireGuard     10.88.88.2/24 → VPS
+  Desktop       MATE + LightDM (multi-user on boot) Nix           flakes, nix-command
 ```
 
-## Antes de usar
+Servidor doméstico comprado por 200 reais na OLX: NixOS declarativo em flake
+único com home-manager — 2 vCPU / 8 GB servindo hotel Habbo, Git self-hosted,
+documentos, desenho colaborativo e dashboard de métricas.
 
-1. Troque `seuusuario`, `seu-nome` e `seu-email@example.com` em:
-   - `flake.nix`
-   - `hosts/desktop/configuration.nix`
-   - `hosts/server/configuration.nix`
-   - `home/common.nix`
-   - `home/modules/git.nix`
-2. Cole sua chave pública SSH em
-   `hosts/server/configuration.nix` (`openssh.authorizedKeys.keys`).
-3. Gere o `hardware-configuration.nix` real de cada máquina:
+## Serviços
 
-   ```bash
-   sudo nixos-generate-config --show-hardware-config > hosts/desktop/hardware-configuration.nix
-   sudo nixos-generate-config --show-hardware-config > hosts/server/hardware-configuration.nix
-   ```
+### LAN — `192.168.15.0/24` (nomes resolvidos pelo dnsmasq)
 
-   (rode cada comando na máquina correspondente e substitua o
-   placeholder que já está no repo)
+| Serviço | URL |
+|---|---|
+| Forgejo (Git, Actions) | http://192.168.15.50:3001 |
+| ExcaliDash (Excalidraw colaborativo) | http://meuexcalidraw.com |
+| Paperless-ngx (documentos + OCR) | http://meupaperless.com |
+| Glance (dashboard) | http://meuglance.com |
+| Netdata (métricas ao vivo) | http://meunetdata.com |
+| Grafana | http://192.168.15.50:3002 |
+| Hotel Habbo | http://caravelho.com.br |
+| MariaDB | `3306` |
+| SSH | `2222` |
+| Minecraft | `25565` (desligado) |
 
-4. Se já tiver uma config de neovim, jogue o conteúdo dentro de
-   `dotfiles/nvim/` (substituindo o `init.lua` placeholder).
+### Público — via VPS `191.252.38.145` + WireGuard
+
+| Serviço | URL | Estado |
+|---|---|---|
+| Hotel Habbo | https://hotel.thisdev.space | ✅ cert válido + wss 2096 |
+| ExcaliDash | https://draw.thisdev.space | ⚠️ vhost/cert pendente (cai no cert do hotel) |
 
 ## Aplicando
 
-No desktop:
-
 ```bash
-sudo nixos-rebuild switch --flake .#desktop
-```
-
-No servidor (via SSH, dentro do repo):
-
-```bash
+nix build .#nixosConfigurations.server.config.system.build.toplevel --no-link
 sudo nixos-rebuild switch --flake .#server
 ```
 
-Deploy remoto direto do desktop (sem entrar no servidor):
+O `/etc/nixos` está **stale** — a fonte de verdade é este repo, branch `main`.
 
-```bash
-sudo nixos-rebuild switch --flake .#server --target-host root@IP-DO-SERVIDOR
-```
+## Pendências
 
-## Adicionando uma máquina nova
+1. Vhost + certificado de `draw.thisdev.space` na VPS:
+   `bash setup-vps-public-vhost.sh thisdev.space draw`.
+2. `sops.nix`, `comin.nix`, `ci-runner.nix` e `net-fallback.nix` existem em
+   `services/` mas não estão importados — não sobem. `alloy.service` mascarado:
+   logs não chegam ao Loki.
+3. Migrar os segredos manuais (`/etc/`) para sops-nix.
 
-```bash
-git clone <seu-repo> ~/nix-config
-cd ~/nix-config
-sudo nixos-generate-config --show-hardware-config > hosts/nova-maquina/hardware-configuration.nix
-# crie hosts/nova-maquina/configuration.nix (copie de outro host e ajuste)
-# adicione "nova-maquina" em flake.nix, igual desktop/server
-sudo nixos-rebuild switch --flake .#nova-maquina
-```
-
-[ Navegador do Usuário (Cliente) ]
-       │                   │
-       │ (1) HTTP/HTTPS    │ (4) WebSocket (ws://)
-       │                   │
-       ▼                   ▼
-+---------------------------------------------------+
-|                      NGINX                        |
-| - Serve Nitro Client (HTML/JS) e Assets (Imagens) |
-| - Proxy reverso para o WebSocket (Opcional)       |
-+---------------------------------------------------+
-       │
-       │ (2) FastCGI
-       ▼
-+-----------------------+       +------------------------------------+
-|     CMS (PHP-FPM)     |       |         Arcturus Emulator          |
-| - Portal de login     |       | - Servidor backend em Java         |
-| - Gera o SSO Ticket   |       | - Gerencia o jogo e conexões TCP   |
-+-----------------------+       +------------------------------------+
-       │                                           │
-       │ (3) Leitura/Escrita PDO                   │ (5) Conexão JDBC
-       ▼                                           ▼
-+---------------------------------------------------+
-|               MariaDB (Porta 3306)                |
-| - Armazena usuários, quartos, tokens SSO          |
-| - Contém a tabela emulator_settings               |
-+---------------------------------------------------+
