@@ -37,9 +37,23 @@ let
         /var/lib/excalidash/uploads \
         /var/lib/excalidash/backups
 
-      ${packages.backend}/lib/excalidash-backend/node_modules/.bin/prisma \
-        migrate deploy \
-        --schema ${packages.backend}/lib/excalidash-backend/prisma/schema.prisma
+      schema=${packages.backend}/lib/excalidash-backend/prisma/schema.prisma
+      prisma=${packages.backend}/lib/excalidash-backend/node_modules/.bin/prisma
+
+      deploy() {
+        "$prisma" migrate deploy --schema "$schema"
+      }
+
+      if ! deploy; then
+        # P3009: uma execução anterior morta no meio (timeout de start do
+        # systemd) deixou a migration sem finished_at e o Prisma recusa todo
+        # deploy futuro. No SQLite as statements já commitadas são reaplicadas
+        # de forma idempotente antes de marcar a migration como aplicada.
+        "${pkgs.nodejs_26}/bin/node" ${./recover-migrations.js} \
+          /var/lib/excalidash/data/dev.db \
+          ${packages.backend}/lib/excalidash-backend/prisma/migrations || exit 1
+        deploy
+      fi
     '';
   };
 
@@ -228,6 +242,9 @@ in
       ExecStart = "${pkgs.nodejs_26}/bin/node ${packages.backend}/lib/excalidash-backend/dist/index.js";
       Restart = "on-failure";
       RestartSec = 5;
+      # Disco lento: 29 migrations passam dos 90s default do systemd, e o kill
+      # no meio deixa a migration marcada como failed (P3009) para sempre.
+      TimeoutStartSec = "15min";
 
       ProtectSystem = "strict";
       ProtectHome = true;
