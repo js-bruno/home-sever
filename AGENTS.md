@@ -20,6 +20,10 @@ Este repositório é a configuração NixOS do servidor `shatterdome`
 - Runner de CI **não** tem sudo; quem deploya é o comin.
 - Grafana/Prometheus são **LAN-only**: não abra 3002/9090 globalmente.
 - Loki/Alloy escutam só em loopback (3100/12345); não os exponha.
+- O ExcaliDash usa **Node 26**: o Node 24 do nixpkgs crasha no Pentium G620
+  (`V8_Fatal`/`Context::FromSnapshot`). Não troque `nodejs_26` por
+  `nodejs_24` nos pacotes do ExcaliDash.
+- ExcaliDash não tem plugins de UI; a extensibilidade é via REST API e MCP.
 
 ## Estado atual
 
@@ -41,10 +45,18 @@ Implementado:
   verdade no journal. Não há Wi-Fi nem segundo uplink: se cabo/ISP cair,
   não existe caminho alternativo; o serviço só restabelece quando o link
   volta.
+- `hosts/server/services/excalidash/` — ExcaliDash Nix-native, **sem
+  Docker/Podman**: frontend Vite estático no nginx, backend Node/Prisma/SQLite
+  como serviço systemd (`127.0.0.1:8000`) e MCP FastMCP
+  (`127.0.0.1:8096`, exposto em `/api/mcp`). Pacotes em `packages.nix`;
+  Prisma 5.22 com engines oficiais patchadas. LAN em
+  `http://meuexcalidraw.com`, público em `https://draw.thisdev.space`.
+- `hosts/server/setup-vps-public-vhost.sh` — vhost público genérico na VPS
+  (testa `10.88.88.2`, cria o site e emite o certificado).
 - `hosts/server/services/grafana-dashboard.json` — dashboard provisionado
   (CPU, RAM, disco, load, Forgejo, comin e logs do Loki).
 - `hosts/server/services/service-watch.py` — monitora Forgejo, comin, runner,
-  Grafana, Prometheus, node_exporter, Loki, Alloy e o net-fallback
+  Grafana, Prometheus, node_exporter, Loki, Alloy, ExcaliDash e o net-fallback
   (comin/runner ficam em falha até os tokens existirem).
 - `flake.nix` — inputs `comin` e `sops-nix`; módulo do comin importado.
 - `hosts/server/setup-vps-forgejo.sh` — vhost + certbot na VPS.
@@ -59,7 +71,14 @@ Falta criar (manual):
 4. Token de registro do runner → `/etc/forgejo-runner/token.env`.
 5. DNS `git.thisdev.space` → IP da VPS.
 6. Rodar `setup-vps-forgejo.sh` na VPS e ajustar `ROOT_URL`/`COOKIE_SECURE`.
-7. (Opcional) criar `hosts/server/secrets/server.yaml` cifrado, importar
+7. (ExcaliDash) criar o admin em `http://meuexcalidraw.com` usando o código
+   de bootstrap do journal `excalidash-backend`; manter auto-registro off.
+8. (ExcaliDash/MCP) criar uma API key na UI e adicioná-la como
+   `EXCALIDASH_API_KEY=exd_...` em `/var/lib/excalidash/env`; pegar o
+   `MCP_AUTH_TOKEN` no mesmo arquivo; reiniciar `excalidash-mcp`.
+9. (ExcaliDash) rodar `setup-vps-public-vhost.sh thisdev.space draw` na VPS
+   (o DNS `draw.thisdev.space` já aponta para ela).
+10. (Opcional) criar `hosts/server/secrets/server.yaml` cifrado, importar
    `sops.nix` e trocar os tokens manuais.
 
 ## Observabilidade
@@ -69,9 +88,12 @@ Falta criar (manual):
   `sudo cat /var/lib/grafana/admin-password`.
 - Prometheus e node_exporter escutam só em `127.0.0.1` (9090/9100).
 - Loki escuta em `127.0.0.1:3100`, retenção de 7 dias em `/var/lib/loki`.
-- Alloy lê o journal de Forgejo/comin/runner/nginx/Grafana/Prometheus e
-  envia para o Loki (API local em `127.0.0.1:12345`).
+- Alloy lê o journal de Forgejo/comin/runner/nginx/Grafana/Prometheus/
+  ExcaliDash e envia para o Loki (API local em `127.0.0.1:12345`).
 - Forgejo expõe `/metrics` em `127.0.0.1:3001`; comin em `127.0.0.1:4243`.
+- ExcaliDash: UI LAN `http://meuexcalidraw.com`, pública
+  `https://draw.thisdev.space`; health em `127.0.0.1:8000/health`; MCP em
+  `127.0.0.1:8096/health` e `/api/mcp`.
 - O dashboard `Shatterdome` é provisionado automaticamente, incluindo logs.
 
 ## Comandos de validação
@@ -81,4 +103,8 @@ nix flake show
 nix build .#nixosConfigurations.server.config.system.build.toplevel --no-link
 # aplicação (pedir ao usuário):
 sudo nixos-rebuild switch --flake .#server
+# pós-deploy ExcaliDash:
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS http://127.0.0.1:8096/health
+curl -fsS -H 'Host: draw.thisdev.space' http://127.0.0.1/ >/dev/null
 ```

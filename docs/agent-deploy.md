@@ -24,8 +24,9 @@
 | Disco intocável | `/dev/sda`, 465 GB NTFS (não está no `nix-config`) |
 | Web | nginx na 80/443; VPS faz TLS público |
 | VPS | `191.252.38.145`, WireGuard `10.88.88.1`, domínio `thisdev.space` |
-| Serviços atuais | nginx, mysql, habbo, paperless, glance, netdata, excalidraw, dnsmasq, fail2ban |
+| Serviços atuais | nginx, mysql, habbo, paperless, glance, netdata, excalidash, dnsmasq, fail2ban |
 | Porta da forge | `127.0.0.1:3001` (já liberada na LAN no firewall) |
+| ExcaliDash | LAN `http://meuexcalidraw.com`; público `https://draw.thisdev.space`; MCP `/api/mcp` — ver `docs/excalidash.md` |
 
 ### Decisões já tomadas
 
@@ -251,7 +252,7 @@ imports = [
   ./hotel-vhost.nix
   ./reverse-proxy.nix
   ./dnsmasq.nix
-  ./excalidraw.nix
+  ./excalidash
   ./service-metrics.nix
   ./service-watch.nix
   ./forgejo.nix

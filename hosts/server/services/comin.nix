@@ -50,9 +50,12 @@ let
       wait_http http://127.0.0.1:3002/api/health || fail=1
       wait_http http://127.0.0.1:9090/-/ready || fail=1
       wait_http http://127.0.0.1:3100/ready || fail=1
+      wait_http http://127.0.0.1:8000/health || fail=1
+      wait_http http://127.0.0.1:8096/health || fail=1
 
       for unit in \
-        nginx forgejo mysql sshd dnsmasq glance netdata paperless-web loki alloy
+        nginx forgejo mysql sshd dnsmasq glance netdata paperless-web loki alloy \
+        excalidash-backend excalidash-mcp
       do
         wait_unit "$unit" || fail=1
       done

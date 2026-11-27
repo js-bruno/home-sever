@@ -15,7 +15,7 @@
     ./hotel-vhost.nix
     ./reverse-proxy.nix
     ./dnsmasq.nix
-    ./excalidraw.nix
+    ./excalidash
     ./service-metrics.nix
     ./service-watch.nix
     ./forgejo.nix

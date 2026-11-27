@@ -126,7 +126,7 @@
                     { title = "Hotel Habbo"; url = "http://caravelho.com.br"; }
                     { title = "Glance"; url = "http://meuglance.com"; }
                     { title = "Paperless"; url = "http://meupaperless.com"; }
-                    { title = "Excalidraw"; url = "http://meuexcalidraw.com"; }
+                    { title = "ExcaliDash"; url = "http://meuexcalidraw.com"; }
                   ];
                 }
                 {
@@ -191,7 +191,8 @@
                         { title = "Hotel Habbo"; url = "http://caravelho.com.br"; }
                         { title = "Dashboards (Glance)"; url = "http://meuglance.com"; }
                         { title = "Documentos (Paperless)"; url = "http://meupaperless.com"; }
-                        { title = "Desenhos (Excalidraw)"; url = "http://meuexcalidraw.com"; }
+                        { title = "Desenhos (ExcaliDash LAN)"; url = "http://meuexcalidraw.com"; }
+                        { title = "Desenhos (ExcaliDash público)"; url = "https://draw.thisdev.space"; }
                         { title = "Minecraft"; url = "http://192.168.15.50:25565"; }
                         { title = "SSH"; url = "ssh://***@192.168.15.50:2222"; }
                       ];

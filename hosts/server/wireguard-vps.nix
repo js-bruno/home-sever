@@ -1,12 +1,15 @@
-# WireGuard cliente — túnel shatterdome -> VPS (somente Habbo/CMS público)
+# WireGuard cliente — túnel shatterdome -> VPS (Habbo + ExcaliDash públicos)
 #
-# A VPS (Debian/Ubuntu) roda nginx + WireGuard server. Único serviço exposto
-# publicamente: o Habbo/CMS (via subdomínio habbo.<dominio> -> 10.88.88.2:80
-# e o websocket do client em 10.88.88.2:2096, passado como TCP stream).
+# A VPS (Debian/Ubuntu) roda nginx + WireGuard server. Serviços expostos
+# publicamente:
+#   - Habbo/CMS (hotel.thisdev.space -> 10.88.88.2:80 e websocket 2096);
+#   - ExcaliDash (draw.thisdev.space -> 10.88.88.2:80, vhost separado).
+#
+# O vhost draw do nginx local só aceita a VPS (10.88.88.1) e a LAN.
 #
 # Netdata, Glance, Paperless, MySQL, Minecraft e SSH continuam acessíveis SÓ
 # pela LAN (192.168.15.0/24): o firewall local não deixa 10.88.88.1 (VPS)
-# alcançá-los.
+# alcançá-los. O ExcaliDash é a exceção planejada (vhost draw).
 #
 # Chaves (gere com: wg genkey | wg pubkey):
 #   - PrivateKey do shatterdome -> arquivo /etc/wireguard/wg0.key (fora do store)

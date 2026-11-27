@@ -10,7 +10,7 @@
 #   nginx      -> processos do usuário 'nginx' (master + workers + php-fpm pool habbo)
 #   paperless  -> processos do usuário 'paperless' (web + celery + consumer)
 #   glance     -> processo 'glance' (DynamicUser, UID fora do passwd → match por comm)
-#   excalidraw -> 'nginx -g daemon off' root (container podman)
+#   excalidash -> processos do usuário 'excalidash' (backend Node + MCP Python)
 #
 # CPU% é calculado como delta de jiffies entre duas coletas (intervalo de 1s)
 # sobre o total de jiffies do sistema no mesmo intervalo — por isso a primeira
@@ -48,7 +48,7 @@ SERVICES = [
     ("nginx",     {"user": "nginx"}),
     ("paperless", {"user": "paperless"}),
     ("glance",    {"user": "glance", "cmd": "glance"}),
-    ("excalidraw", {"cmd": "nginx", "arg": "daemon off"}),
+    ("excalidash", {"user": "excalidash"}),
 ]
 
 UID2NAME = {u.pw_uid: u.pw_name for u in pwd.getpwall()}
@@ -100,7 +100,7 @@ def snapshot():
                     agg[name]["cpu_jiffies"] += utime + stime
                     agg[name]["rss_mb"] += rss_pages * PAGE / (1024 * 1024)
                     break
-            # 3) match por comm+arg para processos root (excalidraw container)
+            # 3) match por comm+arg para processos root (containers legados)
             if rule.get("cmd") and comm == rule["cmd"] and not rule.get("user"):
                 if rule.get("arg") and rule["arg"] in cmdline:
                     agg[name]["cpu_jiffies"] += utime + stime

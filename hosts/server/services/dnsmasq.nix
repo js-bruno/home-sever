@@ -20,6 +20,8 @@
         "/meunetdata.com/192.168.15.50"
         "/meupaperless.com/192.168.15.50"
         "/meuexcalidraw.com/192.168.15.50"
+        # draw.thisdev.space NÃO entra aqui: precisa resolver para a VPS
+        # (TLS público). Na LAN, use meuexcalidraw.com.
       ];
     };
   };

@@ -30,7 +30,9 @@ SERVICES = {
     "WireGuard": "wireguard-wg0.service",
     "Glance": "glance.service",
     "Netdata": "netdata.service",
-    "Excalidraw": "podman-excalidraw.service",
+    "ExcaliDash secrets": "excalidash-secrets.service",
+    "ExcaliDash backend": "excalidash-backend.service",
+    "ExcaliDash MCP": "excalidash-mcp.service",
     "SSH": "sshd.service",
     "Service metrics": "service-metrics.service",
 }
@@ -39,7 +41,10 @@ HTTP_TARGETS = {
     "Glance": ("http://127.0.0.1:8082/", None),
     "Paperless": ("http://127.0.0.1:28981/", None),
     "Netdata": ("http://127.0.0.1:19999/api/v1/info", None),
-    "Excalidraw": ("http://127.0.0.1:5000/", None),
+    "ExcaliDash web": ("http://127.0.0.1/", "draw.thisdev.space"),
+    "ExcaliDash backend": ("http://127.0.0.1:8000/health", None),
+    "ExcaliDash MCP": ("http://127.0.0.1:8096/health", None),
+    "ExcaliDash público": ("https://draw.thisdev.space/", None),
     "Service metrics": ("http://127.0.0.1:8090/metrics", None),
 }
 

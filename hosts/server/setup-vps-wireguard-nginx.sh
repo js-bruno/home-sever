@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # setup-vps-wireguard-nginx.sh — VPS Debian/Ubuntu: WireGuard server + nginx
-# proxy reverso para expor SOMENTE o Habbo/CMS (subdomínio hotel.<dominio>).
+# proxy reverso para o Habbo/CMS (subdomínio hotel.<dominio>).
+#
+# Para outros subdomínios públicos (ex.: draw.thisdev.space → ExcaliDash),
+# use o script genérico setup-vps-public-vhost.sh; ele NÃO mexe neste
+# WireGuard nem no stream 2096.
 #
 # Todo o resto (Netdata, Glance, Paperless, MySQL, Minecraft, SSH) fica
 # restrito à LAN — o firewall do shatterdome bloqueia o túnel para essas
