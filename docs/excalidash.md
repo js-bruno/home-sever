@@ -115,6 +115,39 @@ Configuração típica de cliente MCP:
 }
 ```
 
+> Enquanto o certificado público da VPS não estiver emitido (o vhost `draw`
+> pode estar servindo o certificado de `hotel.thisdev.space`), use a URL da LAN:
+> `http://meuexcalidraw.com/api/mcp`. Depois de rodar
+> `setup-vps-public-vhost.sh thisdev.space draw`, troque para a URL pública.
+
+### OpenCode
+
+No `~/.config/opencode/opencode.jsonc` (mantenha o arquivo com permissão
+`600`, pois contém o token):
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "excalidash": {
+        "type": "remote",
+        "url": "http://meuexcalidraw.com/api/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer SEU_MCP_AUTH_TOKEN"
+        }
+      }
+    }
+  }
+}
+```
+
+`oauth: false` é obrigatório: o servidor usa Bearer token estático, não OAuth.
+Se o OpenCode já estava aberto, reinicie-o ou adicione o servidor em runtime
+pelo endpoint `PUT /api/experimental/mcp/excalidash`; `opencode mcp list` pode
+não refletir configs globais em algumas versões, mas `/mcps` e
+`GET /api/mcp` mostram o estado real.
+
 Ferramentas disponíveis:
 
 | Ferramenta | Uso |
@@ -167,6 +200,8 @@ O frontend e o backend precisam ficar na mesma versão.
 | WebSocket não conecta | `location /socket.io/` e upgrade; `TRUST_PROXY` |
 | MCP 401 | header `Authorization: Bearer <MCP_AUTH_TOKEN>` |
 | MCP 500/erro de API | `EXCALIDASH_API_KEY` ausente/inválida; restart do MCP |
+| HTTPS com `CN=hotel.thisdev.space` em `draw` | rode `setup-vps-public-vhost.sh thisdev.space draw` na VPS e emita o cert |
+| `opencode mcp list` vazio, mas `/mcps` conectado | use `/mcps`/`GET /api/mcp`; reinicie o OpenCode se necessário |
 | Prisma warning de OpenSSL 1.1 | aviso cosmético; o SQLite e o client funcionam |
 | Node 24 crash no servidor | CPU G620 não roda o Node 24 do nixpkgs; o pacote usa Node 26 |
 | Upload 413 | `client_max_body_size` 50m nos dois nginx e limites do backend |
