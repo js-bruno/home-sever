@@ -43,6 +43,7 @@ container em uso.
 | `hosts/server/services/excalidash/packages.nix` | frontend/backend/Prisma/MCP |
 | `hosts/server/services/excalidash/mcp_server.py` | ferramentas MCP |
 | `hosts/server/setup-vps-public-vhost.sh` | vhost + cert na VPS |
+| `hosts/server/fix-vps-vhost-cert.sh` | repara vhost/TLS já existente na VPS |
 | `hosts/server/services/default.nix` | importa `./excalidash` |
 
 ## Primeiro deploy
@@ -200,7 +201,7 @@ O frontend e o backend precisam ficar na mesma versão.
 | WebSocket não conecta | `location /socket.io/` e upgrade; `TRUST_PROXY` |
 | MCP 401 | header `Authorization: Bearer <MCP_AUTH_TOKEN>` |
 | MCP 500/erro de API | `EXCALIDASH_API_KEY` ausente/inválida; restart do MCP |
-| HTTPS com `CN=hotel.thisdev.space` em `draw` | rode `setup-vps-public-vhost.sh thisdev.space draw` na VPS e emita o cert |
+| HTTPS com `CN=hotel.thisdev.space` em `draw` | `bash hosts/server/fix-vps-vhost-cert.sh thisdev.space draw` na VPS (verifica vhost, emite cert, força redirect) |
 | `opencode mcp list` vazio, mas `/mcps` conectado | use `/mcps`/`GET /api/mcp`; reinicie o OpenCode se necessário |
 | Prisma warning de OpenSSL 1.1 | aviso cosmético; o SQLite e o client funcionam |
 | Node 24 crash no servidor | CPU G620 não roda o Node 24 do nixpkgs; o pacote usa Node 26 |

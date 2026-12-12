@@ -12,9 +12,6 @@
 #   não abre porta global e não altera a regra do SSH (2222 fica como está
 #   em ssh.nix).
 # - SSH do Forgejo desabilitado: clone/push só por HTTPS (token).
-#
-# Bootstrap: o primeiro usuário criado pela LAN vira admin. Depois disso,
-# troque DISABLE_REGISTRATION para true.
 
 { lib, pkgs, ... }:
 let
@@ -67,8 +64,7 @@ in
       };
 
       service = {
-        # TODO: depois de criar o admin, mude para true e rebuild.
-        DISABLE_REGISTRATION = false;
+        DISABLE_REGISTRATION = true;
         REQUIRE_SIGNIN_VIEW = true;
       };
 

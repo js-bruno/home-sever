@@ -53,6 +53,9 @@ Implementado:
   `http://meuexcalidraw.com`, público em `https://draw.thisdev.space`.
 - `hosts/server/setup-vps-public-vhost.sh` — vhost público genérico na VPS
   (testa `10.88.88.2`, cria o site e emite o certificado).
+- `hosts/server/fix-vps-vhost-cert.sh` — repara subdomínio já publicado cujo
+  TLS entrega o cert de outro nome (ex.: `CN=hotel` em `draw`) ou cujo bloco
+  `:80` sumiu; idempotente.
 - `hosts/server/services/grafana-dashboard.json` — dashboard provisionado
   (CPU, RAM, disco, load, Forgejo, comin e logs do Loki).
 - `hosts/server/services/service-watch.py` — monitora Forgejo, comin, runner,
