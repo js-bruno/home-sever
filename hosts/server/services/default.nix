@@ -19,6 +19,8 @@
     ./service-metrics.nix
     ./service-watch.nix
     ./forgejo.nix
+    ./comin.nix
+    ./ci-runner.nix
     ./observability.nix
   ];
 
