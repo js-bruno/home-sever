@@ -21,6 +21,13 @@
 {
   networking.wireguard.interfaces.wg0 = {
     ips = [ "10.88.88.2/24" ];
+    # O caminho VPS <-> shatterdome só passa pacotes de 1408 bytes (medido com
+    # `ping -M do -s 1380`, que passa, e 1400, que falha). Com o MTU padrão de
+    # 1420 o kernel envia datagramas maiores do que o túnel entrega e os
+    # pacotes somem: o SYN/TLS handshake de /api/mcp e /api/health retransmite
+    # e a latência oscila entre 0.3s e 11s. 1380 deixa margem para o overhead
+    # do WireGuard (32 bytes) e evita a fragmentação silenciosa.
+    mtu = 1380;
     listenPort = 51820;
     privateKeyFile = "/etc/wireguard/wg0.key"; # chave privada (fora do nix store)
 
