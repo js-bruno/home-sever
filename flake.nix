@@ -30,7 +30,7 @@
           habbo-nixos.nixosModules.habbo
           comin.nixosModules.comin
           nix-minecraft.nixosModules.minecraft-servers
-          { nixpkgs.overlays = [ nix-minecraft.overlay ]; }
+          { nixpkgs.overlays = [ nix-minecraft.overlay comin.overlays.default ]; }
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

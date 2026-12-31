@@ -116,6 +116,7 @@ in
     };
 
     retention = {
+      deployment_capacity = 25;
       deployment_any_capacity = 10;
       deployment_successful_capacity = 5;
       deployment_boot_entry_capacity = 5;
