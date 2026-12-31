@@ -225,6 +225,8 @@ in
     }
   '';
 
+  # Força uma nova derivação de unit: a anterior no store estava vazia/corrompida.
+  systemd.services.alloy.description = "Grafana Alloy (coletor de logs para o Loki)";
   systemd.services.alloy.serviceConfig = {
     # O módulo já adiciona systemd-journal; adm é exigido pelo journal reader.
     SupplementaryGroups = lib.mkForce [ "systemd-journal" "adm" ];
