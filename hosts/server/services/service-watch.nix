@@ -3,7 +3,8 @@ let
   settings = pkgs.writeText "service-watch-settings.json" (builtins.toJSON {
     globally_open_tcp_ports = config.networking.firewall.allowedTCPPorts;
     # Matches the LAN-only ports documented in wireguard-vps.nix.
-    lan_only_tcp_ports = [ 3306 8082 19999 28981 3000 3001 25565 2222 ];
+    # 3000 (jogo Habbo) fica aberto globalmente por decisão (ver network-local.nix).
+    lan_only_tcp_ports = [ 3306 8082 19999 28981 3001 25565 2222 ];
     paperless_consumption_dir_is_public = config.services.paperless.consumptionDirIsPublic;
     ssh_password_authentication = config.services.openssh.settings.PasswordAuthentication;
     ssh_permit_root_login = config.services.openssh.settings.PermitRootLogin;

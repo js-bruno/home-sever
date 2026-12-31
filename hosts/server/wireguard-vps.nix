@@ -46,6 +46,7 @@
   # Abertos para TODO mundo que chega ao servidor (LAN + túnel):
   #   80/443  -> CMS/Habbo web (o proxy da VPS e a LAN usam)
   #   2096    -> websocket do client Nitro (stream TCP na VPS + LAN)
+  #   3000    -> jogo Habbo (aberto globalmente em network-local.nix por decisão)
   networking.firewall.allowedTCPPorts = [ 80 443 2096 ];
 
   # Resto dos serviços: SÓ LAN (192.168.15.0/24). A VPS (10.88.88.1) e a

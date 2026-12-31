@@ -93,7 +93,7 @@ in
   services.minecraft-servers = {
     enable      = false; #TURN  OFF SERVER
     eula        = true;        # Você concorda com a EULA da Mojang :(
-    openFirewall = true;       # Abre porta 25565 no firewall
+    openFirewall = false;      # 25565 fica só na LAN via extraInputRules (wireguard-vps.nix)
 
     servers.survival = {
       enable    = true;
