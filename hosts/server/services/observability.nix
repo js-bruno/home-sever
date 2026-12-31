@@ -144,6 +144,8 @@ in
   # Alloy lê o journal só dos serviços relevantes e empurra para o Loki.
   services.alloy = {
     enable = true;
+    # Binário oficial da release (o pacote do nixpkgs neste store estava corrompido/causando SEGV).
+    package = pkgs.callPackage ./alloy-official.nix { };
     extraFlags = [
       "--server.http.listen-addr=127.0.0.1:12345"
       "--disable-reporting"
