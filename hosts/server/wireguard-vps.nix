@@ -49,9 +49,8 @@
   #   3000    -> jogo Habbo (aberto globalmente em network-local.nix por decisão)
   networking.firewall.allowedTCPPorts = [ 80 443 2096 ];
 
-  # Resto dos serviços: SÓ LAN (192.168.15.0/24). A VPS (10.88.88.1) e a
-  # internet não alcançam estas portas:
-  networking.firewall.extraInputRules = ''
-    ip saddr 192.168.15.0/24 tcp dport { 3306, 8082, 19999, 28981, 3000, 3001, 25565, 2222 } accept;
-  '';
+  # Resto dos serviços: SÓ LAN na NIC enp3s0 (ver network-local.nix e os módulos
+  # forgejo.nix/observability.nix). A VPS (10.88.88.1) e a internet não alcançam
+  # essas portas. Nota: extraInputRules é nftables e não funciona no backend
+  # iptables atual, por isso a regra é por interface.
 }
