@@ -208,6 +208,38 @@
             }
           ];
         }
+
+        # ─── PÁGINA MÁQUINAS (monitoramento wow + lol) ───
+        {
+          name = "Máquinas";
+          columns = [
+            {
+              size = "full";
+              widgets = [
+                {
+                  type = "server-stats";
+                  title = "Monitoramento das máquinas";
+                  servers = [
+                    {
+                      type = "local";
+                      name = "wow (shatterdome)";
+                      hide-mountpoints-by-default = true;
+                      mountpoints = {
+                        "/" = { hide = false; name = "raiz"; };
+                      };
+                    }
+                    {
+                      type = "remote";
+                      name = "lol (VPS)";
+                      url = "http://10.88.88.1:27973";
+                      timeout = "3s";
+                    }
+                  ];
+                }
+              ];
+            }
+          ];
+        }
       ];
     };
   };
