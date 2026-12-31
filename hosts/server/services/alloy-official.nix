@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchurl, unzip, autoPatchelfHook, glibc }:
+{ lib, stdenv, fetchurl, unzip, autoPatchelfHook, patchelf, glibc, systemd }:
 
 stdenv.mkDerivation rec {
   pname = "grafana-alloy-bin";
@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-61WWWUSYwy6OQAaU6ay0qRdv5STNvD2cy+Wwr+WgL5w=";
   };
 
-  nativeBuildInputs = [ unzip autoPatchelfHook ];
-  buildInputs = [ glibc ];
+  nativeBuildInputs = [ unzip autoPatchelfHook patchelf ];
+  buildInputs = [ glibc systemd ];
 
   sourceRoot = ".";
   dontConfigure = true;
@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
     runHook preInstall
     install -Dm755 alloy-linux-amd64 $out/bin/alloy
     runHook postInstall
+  '';
+
+  # O alloy carrega libsystemd via dlopen (journal), então precisa estar no rpath.
+  postFixup = ''
+    patchelf --add-rpath "${lib.getLib systemd}/lib" $out/bin/alloy
   '';
 
   meta.mainProgram = "alloy";
