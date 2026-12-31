@@ -232,8 +232,8 @@ in
   systemd.services.alloy.serviceConfig = {
     # O módulo já adiciona systemd-journal; adm é exigido pelo journal reader.
     SupplementaryGroups = lib.mkForce [ "systemd-journal" "adm" ];
-    MemoryHigh = "128M";
-    MemoryMax = "256M";
+    MemoryHigh = "256M";
+    MemoryMax = "512M";
   };
 
   # Protege o host (2c/2t, 7.6 GiB) contra picos dos novos serviços.
