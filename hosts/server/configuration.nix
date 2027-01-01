@@ -19,6 +19,10 @@
   programs.zsh.enable = true;
   nixpkgs.config.allowUnfree = true;
 
+  environment.systemPackages = with pkgs; [
+    smartmontools
+  ];
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   console.keyMap = "br-abnt2";
