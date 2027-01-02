@@ -238,6 +238,33 @@
                 }
                 {
                   type = "custom-api";
+                  title = "Saúde dos discos (SMART)";
+                  cache = "1m";
+                  url = "http://127.0.0.1:8092/disks";
+                  template = ''
+                    <ul class="list list-gap-10">
+                    {{ range .JSON.Array "disks" }}
+                      <li>
+                        <div class="flex justify-between">
+                          <span class="size-h4 color-highlight">{{ .String "device" }} · {{ .String "model" }} ({{ .String "capacity_gb" }} GB)</span>
+                          <span class="size-h4 {{ if eq (.String "status") "PASSED" }}color-positive{{ else if eq (.String "status") "FAILED" }}color-negative{{ else }}color-highlight{{ end }}">{{ .String "status" }}</span>
+                        </div>
+                        <ul class="list-horizontal-text">
+                          <li>Temp {{ .String "temperature_c" }} °C</li>
+                          <li>Horas {{ .String "power_on_hours" }}</li>
+                          <li>Ciclos {{ .String "power_cycles" }}</li>
+                          <li>Realocados {{ .String "reallocated" }}</li>
+                          <li>Pendentes {{ .String "pending" }}</li>
+                          <li>Uncorrectable {{ .String "uncorrectable" }}</li>
+                        </ul>
+                        {{ if .String "error" }}<div class="size-h6 color-negative">{{ .String "error" }}</div>{{ end }}
+                      </li>
+                    {{ end }}
+                    </ul>
+                  '';
+                }
+                {
+                  type = "custom-api";
                   title = "Logs recentes (Loki)";
                   cache = "15s";
                   url = "http://127.0.0.1:3100/loki/api/v1/query_range";

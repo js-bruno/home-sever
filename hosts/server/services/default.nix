@@ -22,6 +22,7 @@
     ./comin.nix
     ./ci-runner.nix
     ./observability.nix
+    ./smartctl-api.nix
   ];
 
 }
