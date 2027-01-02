@@ -113,7 +113,7 @@ def collect_disk(device):
 
     return {
         "device": device,
-        "model": data.get("model_name") or data.get("product") or "?",
+        "model": str(data.get("model_name") or data.get("product") or "?").strip(),
         "serial": data.get("serial_number") or "",
         "capacity_gb": fmt(capacity_gb),
         "status": status,

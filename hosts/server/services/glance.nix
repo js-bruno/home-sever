@@ -247,7 +247,7 @@
                       <li>
                         <div class="flex justify-between">
                           <span class="size-h4 color-highlight">{{ .String "device" }} · {{ .String "model" }} ({{ .String "capacity_gb" }} GB)</span>
-                          <span class="size-h4 {{ if eq (.String "status") "PASSED" }}color-positive{{ else if eq (.String "status") "FAILED" }}color-negative{{ else }}color-highlight{{ end }}">{{ .String "status" }}</span>
+                          <span class="size-h4 {{ if eq (.String "status") "FAILED" }}color-negative{{ else if .Bool "alert" }}color-highlight{{ else if eq (.String "status") "PASSED" }}color-positive{{ else }}color-highlight{{ end }}">{{ .String "status" }}{{ if .Bool "alert" }} · atenção{{ end }}</span>
                         </div>
                         <ul class="list-horizontal-text">
                           <li>Temp {{ .String "temperature_c" }} °C</li>
