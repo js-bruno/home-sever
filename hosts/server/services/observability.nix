@@ -74,6 +74,8 @@ in
   # Loki single-binary: logs ficam em /var/lib/loki, retenção curta.
   services.loki = {
     enable = true;
+    # Binário oficial da release (o pacote do nixpkgs neste store estava corrompido).
+    package = pkgs.callPackage ./loki-official.nix { };
     configuration = {
       auth_enabled = false;
 
