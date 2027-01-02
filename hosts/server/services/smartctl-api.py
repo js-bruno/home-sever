@@ -104,10 +104,12 @@ def collect_disk(device):
     def num(v):
         return v if isinstance(v, (int, float)) else None
 
-    alert = (
-        passed is False
-        or any((num(reallocated) or 0) > 0, (num(pending) or 0) > 0, (num(uncorrectable) or 0) > 0)
-    )
+    alert = any((
+        passed is False,
+        (num(reallocated) or 0) > 0,
+        (num(pending) or 0) > 0,
+        (num(uncorrectable) or 0) > 0,
+    ))
 
     return {
         "device": device,
@@ -155,7 +157,17 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
             return
-        body = json.dumps(get_payload(), ensure_ascii=False).encode("utf-8")
+        try:
+            payload = get_payload()
+        except Exception as exc:  # noqa: BLE001
+            body = json.dumps({"error": str(exc)}).encode("utf-8")
+            self.send_response(500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
