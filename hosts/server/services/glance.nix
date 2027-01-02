@@ -209,9 +209,9 @@
           ];
         }
 
-        # ─── PÁGINA MÁQUINAS (monitoramento wow + lol) ───
+        # ─── PÁGINA INSPECTION (máquinas + logs + Grafana) ───
         {
-          name = "Máquinas";
+          name = "Inspection";
           columns = [
             {
               size = "full";
@@ -233,6 +233,44 @@
                       name = "lol (VPS)";
                       url = "http://10.88.88.1:27973";
                       timeout = "3s";
+                    }
+                  ];
+                }
+                {
+                  type = "custom-api";
+                  title = "Logs recentes (Loki)";
+                  cache = "15s";
+                  url = "http://127.0.0.1:3100/loki/api/v1/query_range";
+                  parameters = {
+                    query = "{unit=~\"comin.service|nginx.service|forgejo.service\"}";
+                    limit = "10";
+                    direction = "backward";
+                  };
+                  template = ''
+                    <ul class="list list-gap-6">
+                    {{ range .JSON.Array "data.result" }}
+                      {{ $unit := .String "stream.unit" }}
+                      {{ range .Array "values" }}
+                        <li class="size-h6 text-truncate"><span class="color-highlight">{{ $unit }}</span> · {{ .String "1" }}</li>
+                      {{ end }}
+                    {{ end }}
+                    </ul>
+                  '';
+                }
+              ];
+            }
+            {
+              size = "small";
+              widgets = [
+                {
+                  type = "bookmarks";
+                  groups = [
+                    {
+                      title = "Monitoramento";
+                      links = [
+                        { title = "Grafana"; url = "http://192.168.15.50:3002/"; }
+                        { title = "Netdata (wow)"; url = "http://meunetdata.com"; }
+                      ];
                     }
                   ];
                 }
